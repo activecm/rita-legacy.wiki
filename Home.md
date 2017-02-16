@@ -1,3 +1,5 @@
-Welcome to the rita wiki!
+# RITA
+### Real Intelligence Threat Analytics 
+***
 
-This page is currently being built.
+[Installing Rita by Hand](https://github.com/ocmdev/rita/wiki/Installation)
