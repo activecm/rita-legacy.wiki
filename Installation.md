@@ -30,11 +30,10 @@
   	1. Now lets change to the rita directory.
     	* ```cd $GOPATH/src/github.com/ocmdev/rita```
   	1. Then build rita.
-    	* ```go build```
-  	1. Now we'll install the rita binary.
-  		* ```go install```
-  	1. Finally, let's install all of the supporting software.
-  		* ```sudo ./install.sh```
+    	* ```make```
+  	1. Finally we'll install the rita binary.
+  		* ```make install```
+
 
 1. Configuring MongoDB
   1. If your package manager automatically installs and configures the latest MongoDB 3.x, you can skip this section
