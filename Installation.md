@@ -1,4 +1,4 @@
-###Installation
+### Installation
 
 1. What you'll need:
  * Bro [https://www.bro.org](https://www.bro.org)
@@ -7,8 +7,7 @@
 
 1. Setting up your environment:
   1. Install bro using the directions at [https://www.bro.org/sphinx/install/install.html](https://www.bro.org/sphinx/install/install.html)
-  1. Test that bro is working by firing up bro and ensuring that it's spitting out logs. If you're having some trouble
-  with bro configuration or use here are some helpful links:
+  1. Test that bro is working by firing up bro and ensuring that it's spitting out logs. If you're having some trouble with bro configuration or use, here are some helpful links:
     * Bro quick start [https://www.bro.org/sphinx-git/quickstart/index.html](https://www.bro.org/sphinx-git/quickstart/index.html)
     * broctl [https://www.bro.org/sphinx/components/broctl/README.html](https://www.bro.org/sphinx/components/broctl/README.html)
   1. Install MongoDB (You will need MongoDB 3.2.0 which is not included in the Ubuntu 16.04 package manager. If you use your package manager, make sure it is at least MongoDB version 3.x)
