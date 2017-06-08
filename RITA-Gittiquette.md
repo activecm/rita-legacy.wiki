@@ -83,7 +83,7 @@ Now, you can create local feature branches, make changes, and track them on your
 - Checkout the feature branch
   - `git remote add [other user’s name] https://github.com/[other user’s name]/rita.git`
   - `git fetch [other user’s name]`
-  - `git checkout -b [other user’s name]/[feature branch name]`
+  - `git checkout [other user’s name]/[feature branch name]`
 - Run the code; test out the changes
 - Respond with criticism if any on Github
 - Repeat until the changes are acceptable
