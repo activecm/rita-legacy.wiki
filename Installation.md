@@ -33,6 +33,6 @@
     1. Make a folder in your home directory called `.rita`
     1. Make a folder in `.rita` called `logs`
     1. Copy the config file from the RITA sources at `etc/rita.yaml` to `~/.rita/config.yaml`
-    1. You can test a configuration file with ```rita testconfig PATH/TO/FILE```
+    1. You can test a configuration file with ```rita test-config PATH/TO/FILE```
         * There will be empty quotes or 0's assigned to empty fields
     1. Follow the documentation in the Readme.md for configuring RITA
