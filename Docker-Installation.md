@@ -12,20 +12,21 @@ The easiest way to use RITA with Docker is docker-compose.
 The following docker-compose file creates a MongoDB container and mounts the needed files into a RITA container.
 ```
 version: '3'
+volumes:
+  db:
 services:
   db:
     image: mongo
-    expose:
-    - "27017"
+    restart: unless-stopped
+    volumes:
+      - db:/data/db
   rita:
     image: ocmdev/rita
-    depends_on:
-     - db
     volumes:
      - ${BRO_LOGS:-./logs}:/logs/:ro
      - ./rita-docker.yaml:/root/.rita/config.yaml:ro
     links:
-     - db
+      - db
 ```
 
 Edit rita-docker.yaml so that RITA accesses MongoDB at `db:27017` and RITA looks for logs at `/logs`.
