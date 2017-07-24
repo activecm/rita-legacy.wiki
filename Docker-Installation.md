@@ -28,5 +28,14 @@ services:
      - db
 ```
 
-The rita-docker.yaml file accesses MongoDB at `db:27017` and tells RITA to look for logs at `/logs`
+Edit rita-docker.yaml so that RITA accesses MongoDB at `db:27017` and RITA looks for logs at `/logs`.
+
+In order to run RITA use the following commands:
+```
+export BRO_LOGS="path/to/bro/logs"
+docker-compose run rita import
+docker-compose run rita analyze
+docker-compose run rita show-beacons -H -d A_DATABASE_NAME
+```
+
 
