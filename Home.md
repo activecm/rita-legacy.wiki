@@ -1,7 +1,4 @@
 # RITA
 ### Real Intelligence Threat Analytics 
-***
 
-[Installing Rita by Hand](https://github.com/ocmdev/rita/wiki/Installation)
-
-[Contributing to Rita with Git](https://github.com/ocmdev/rita/wiki/RITA-Gittiquette)
+Please see the [Readme](https://github.com/activecm/rita/blob/master/Readme.md) for documentation.
