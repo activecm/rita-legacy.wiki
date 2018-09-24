@@ -4,12 +4,10 @@
   - Too many commits makes the git log unreadable
 - Do not merge several pieces of work into a single commit
   - Fighting bugs is easier when code changes are logically grouped
-- Do not edit the master or dev branches directly
-  - The master and dev branches are the sole points of truth for Rita
+- Do not edit the master branch directly
+  - The master branch is the sole point of truth for Rita
 
 ## Silver Rules:
-- Do not push feature branches to the main repository
-  - Keeping the main repository clean and simple eases the user experience
 - Do make sure your public commits leave the code in a working state
   - Fighting bugs is easier when each set of changes is testable
 - Do rebase feature branches before submitting a merge request
@@ -22,39 +20,15 @@
   - Knowing what a commit changed without looking at the diff saves time
 - Do not give your commits too verbose descriptions
   - Reading a description as long as a code diff takes time
-- Do only branch features off of the dev branch
+- Do only branch features off of the master branch
   - Branching features off of others complicates the git log and prevents rebasing
-- Do not delete feature branches after they have been merged
-  - Fighting bugs is easier when commit history is preserved
-
-## Branching Model<sup>[3]</sup>:
-- ocmdev/master
-  - Holds the latest release of the code “Production”
-- ocmdev/dev
-  - Holds the latest integration of features “Staging”
-- contributor/feature-description
-  - Holds the changes developed to address a particular issue. Branched off of dev
-- contributor/hotfix-issue-description
-  - When a bug has been found in ocmdev/master, a hotfix branch is needed to patch it. Hotfix branches must start with “hotfix.”
-
-
-## Working With Go<sup>[6]</sup>:
-Since Go uses git for dependency management, developing on forked repositories can be difficult. However, once you know the trick it’s easy.
-```
-go get github.com/ocmdev/rita
-cd src/github.com/ocmdev/rita
-git remote add development [your git url]
-```
-Now, you can create local feature branches, make changes, and track them on your repository without changing the go import statements. Just remember to specify your remote when you push your changes.
 
 ## An Overview:
 ### Creating a feature<sup>[1][3]</sup>:
-- Create an issue on the ocmdev/rita tracker
-- Fork ocmdev/rita to your Github account
+- Create an issue on the activecm/rita tracker
+- Fork activecm/rita to your Github account
 - Add your fork of Rita as a remote as shown above.
   - `git remote add development [your git url]`
-- Checkout dev
-  -  `git checkout dev`
 - Create a feature branch to work on
   - `git branch [your new feature]`
 - Checkout the new feature branch
@@ -62,13 +36,13 @@ Now, you can create local feature branches, make changes, and track them on your
 - Work, commit, test, repeat
   - `git add [files]`
   - `git commit [short descriptive message]`
-- Pull down the latest changes in dev
-  - `git checkout dev`
-  - `git pull origin dev`
+- Pull down the latest changes in master
+  - `git checkout master`
+  - `git pull origin master`
 - Checkout the feature branch 
   - `git checkout [your new feature]`
-- Rebase the feature branch on dev<sup>[4]</sup>
-  - `git rebase dev`
+- Rebase the feature branch on master<sup>[4]</sup>
+  - `git rebase master`
 - Push your new commits to Github, remembering to specify your forked copy
   - `git push development [your new feature]`
 - Open a merge request using Github’s interface
@@ -85,13 +59,10 @@ Now, you can create local feature branches, make changes, and track them on your
   - `git fetch [other user’s name]`
   - `git checkout [other user’s name]/[feature branch name]`
 - Run the code; test out the changes
-- Respond with criticism if any on Github
+- Respond with comments, if any, on Github
 - Repeat until the changes are acceptable
 - Merge with merge commit (no-ff) 
-  - Use the merge request process on Github or
-    - `git checkout dev`
-    - `git merge [feature branch name] --no-ff`
-    - `git push origin dev`
+  - Use the merge request process on Github
 
 ### Handling a hotfix<sup>[3]</sup>:
 - Ensure the hotfix branch fixes the issue
@@ -100,11 +71,6 @@ Now, you can create local feature branches, make changes, and track them on your
     - `git checkout master`
     - `git merge [hotfix branch name] --no-ff`
     - `git push origin master`
-- Merge the hotfix branch into dev with a merge commit (no-ff)
-  - Use the merge request process on Github or
-    - `git checkout dev`
-    - `git merge [hotfix branch name] --no-ff`
-    - `git push origin dev`
 
 ## Recommended Reading:
 1. [A great introduction to git.](http://rogerdudler.github.io/git-guide/)
